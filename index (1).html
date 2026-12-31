@@ -1,0 +1,60 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنة سعيدة 2027</title>
+<meta name="claude:search" content="بطاقة رأس سنة 2027 تفاعلية بين الأصدقاء، تُفتح برمز، وفيها مجرة متحركة ورسالة ونجوم تُلمس ولحن.">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#061a3d;color:#fbf3e4;font:1.1rem/2 Tajawal,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+section,#lock{position:relative;min-height:90vh;max-width:520px;margin:auto;padding:30px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+[hidden]{display:none!important}
+h1,h2{font-family:'Aref Ruqaa',serif;color:#8fd0ff;margin:0 0 8px;line-height:1.6}
+h1{font-size:3.2rem}h2{font-size:2.2rem}
+button{font:inherit;color:inherit;background:#ffffff14;border:1px solid #8fd0ff66;border-radius:40px;cursor:pointer;padding:6px 22px}
+#pad{display:grid;grid-template-columns:repeat(3,70px);gap:12px;direction:ltr}
+#pad button{height:70px;padding:0;font-size:1.5rem;border-radius:50%}
+#dots{direction:ltr;letter-spacing:8px;font-size:1.5rem;margin:12px}
+.letter{background:#0d2f66d9;border:1px solid #8fd0ff55;border-radius:18px;padding:22px}
+#sky{position:relative;width:300px;height:300px;direction:ltr}
+#sky svg{position:absolute;inset:0}
+#sky button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:#8fd0ff;font-size:1.8rem}
+#say{min-height:5em}
+#moon{width:210px;height:210px;border-radius:50%;margin:20px;border:22px solid #3d8bff;background:radial-gradient(circle at 35% 35%,#f4efdc,#8d8875)}
+.on{animation:s 9s linear infinite}@keyframes s{to{transform:rotate(360deg)}}
+</style></head><body><canvas id="c"></canvas>
+<div id="lock"><h2>اكتبي الرمز</h2><div>يوم ميلادك (يوم، شهر، سنة)<br><bdi>Your birthday (DDMMYYYY)</bdi></div><div id="dots"></div><div id="pad"></div><p id="err" role="status"></p></div>
+<main id="main" hidden>
+<section><h1><bdi>01 Jan 2027</bdi></h1><h2>كل عام وأنتِ بخير يا ملك</h2><p dir="ltr">Happy New Year, Malak</p><p id="count"></p><p>انزلي لتحت ↓</p></section>
+<section><h2>رسالتي لكِ</h2><div class="letter"><p>كل سنه وانتي طيبه يا ملك يارب سنه سعيده عليكي يا دوكتور و تحققي فيها كل اللي نفسك فيه و تبقا كلها خير و اخبار حلوه و تنجحي نجاح كبيير و نفضل ديما صحاب طول العمر و ربنا يخليكي لينا و لكل اللي بيحبوكي 🤍</p><p>يوسف</p></div></section>
+<section><h2>تدري؟</h2><p>المسي النجمة اللي بتلمع · <bdi>Tap the glowing star</bdi></p><div id="sky"><svg viewBox="0 0 300 300"><polyline id="line" fill="none" stroke="#8fd0ff" stroke-width="2"/></svg></div><p id="say" role="status"></p></section>
+<section><h2>أغنية لكِ</h2><div id="moon"></div><p>We Wish You a Merry Christmas 🎄<br><bdi>and a Happy New Year</bdi></p><button id="play">▶ شغّلي · Play</button></section>
+</main>
+<script>
+const $=i=>document.getElementById(i),el=(t,p)=>p.appendChild(document.createElement(t));
+let code='',ac,timer,n=0;
+const dots=()=>$('dots').textContent=(code+'••••••••').slice(0,8);dots();
+[1,2,3,4,5,6,7,8,9,'',0,'⌫'].forEach(k=>{const b=el('button',$('pad'));b.textContent=k;if(k==='')b.style.visibility='hidden';b.onclick=()=>{$('err').textContent='';code=k==='⌫'?code.slice(0,-1):code+k;dots();if(code.length<8)return;
+if(code==='07112009'){$('lock').hidden=true;$('main').hidden=false;scrollTo(0,0);music(true);for(let i=0;i<5;i++)setTimeout(boom,i*350)}else{code='';dots();$('err').textContent='جرّبي تاني · Try again'}}});
+// We Wish You a Merry Christmas: [تردد، عدد النبضات]
+const tune='294,1 392,1 392,.5 440,.5 392,.5 370,.5 330,1 330,1 330,1 440,1 440,.5 494,.5 440,.5 392,.5 370,1 294,1 294,1 494,1 494,.5 523,.5 494,.5 440,.5 392,1 330,1 294,.5 294,.5 330,1 440,1 370,1 392,2'.split(' ').map(a=>a.split(',').map(Number));
+function note(f,d,v){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function step(){const[f,b]=tune[n];note(f*2,b*.6,.16);note(f/2,b*.5,.06);n=(n+1)%tune.length;timer=setTimeout(step,b*420+(n?0:900))}
+function music(on){clearTimeout(timer);timer=0;if(on){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();n=0;step()}$('moon').className=on?'on':'';$('play').textContent=on?'⏸ وقّفي · Pause':'▶ شغّلي · Play'}
+$('play').onclick=()=>music(!timer);
+// constellation: 24 stars (كل نجمة ليها جملة في lines بالترتيب)
+const pts=[...Array(24)].map((_,i)=>{const a=i*Math.PI/12-Math.PI/2,r=i%2?85:135;return[150+r*Math.cos(a),150+r*Math.sin(a)]});
+const lines=['يا دوكتورة المستقبل، إحنا واثقين فيكي 🩺','You make ordinary days brighter','ضحكتك بتفرّق في اليوم 😄','تعبك عمره ما هيروح على الفاضي','Dream big, Dr. Malak','ربنا يفرّح قلبك دايمًا','وجودك بيخلي الصحاب أحلى','You’re stronger than you think','يارب كل امتحان يعدي على خير','خليكي زي ما أنتِ، كده حلو أوي','A year of good surprises for you','راحتك وصحتك قبل أي حاجة','يارب أحلامك تقرّب خطوة خطوة','The world needs your kindness','سنة كلها رضا وطمأنينة','وجودك في حياة اللي حواليكي حاجة حلوة بجد 🌷','لما الدنيا تتقل عليكي، خدي نفس، إنتِ قدّها','مش لازم تكوني مثالية، كفاية إنك بتحاولي','افتكري تفرحي بكل خطوة، حتى الصغيرة','طيبة قلبك حاجة ما تتعوضش','ربنا يبعد عنك الزعل ويكتب لك الخير','يارب تلاقي دايمًا اللي يقدّرك ويسندك','يارب في آخر السنة تبصي وراكي وتبتسمي ✨','وفي الآخر: صحاب طول العمر 🤍'];
+let at=0;const stars=pts.map((p,i)=>{const b=el('button',$('sky'));b.textContent='✦';b.setAttribute('aria-label','نجمة '+(i+1));b.style.left=p[0]+'px';b.style.top=p[1]+'px';b.onclick=()=>{if(i!==at)return;$('say').textContent=lines[i];at++;glow();const s=pts.slice(0,at);if(at===24){s.push(pts[0]);boom()}$('line').setAttribute('points',s.join(' '))};return b});
+function glow(){stars.forEach((b,i)=>{b.style.textShadow=i===at?'0 0 18px #fff':'';b.style.transform=i===at?'scale(1.5)':''})}glow();
+const end=new Date(2027,0,1);function tick(){const s=Math.floor((end-Date.now())/1000);$('count').textContent=s>0?`باقي ${Math.floor(s/3600)} ساعة و ${Math.floor(s/60)%60} دقيقة و ${s%60} ثانية`:'أهلًا 2027 ✨'}tick();setInterval(tick,1000);
+// 3D galaxy + fireworks
+const c=$('c'),x=c.getContext('2d');let W,H,fire=[];
+function size(){const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;c.width=W*r;c.height=H*r;x.setTransform(r,0,0,r,0,0)}size();onresize=size;
+const g=[...Array(1100)].map((_,i)=>{const r=Math.random()**.7*260,a=r/55+(i%3)*2.1+Math.random()*.7;return{r,a,y:(Math.random()-.5)*30}});
+function boom(){const px=W*(.2+Math.random()*.6),py=H*(.15+Math.random()*.35);for(let k=0;k<80;k++){const a=Math.random()*7,v=Math.random()*4+1;fire.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1})}}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function draw(t=0){x.clearRect(0,0,W,H);for(const s of g){const a=s.a+(still?0:t/9000),X=Math.cos(a)*s.r,Z=Math.sin(a)*s.r,k=500/(500+Z);x.globalAlpha=.55;x.fillStyle=s.r<80?'#d6efff':'#4f9dff';x.fillRect(W/2+X*k,H*.55+(s.y+Z*.4)*k,1.8*k,1.8*k)}
+fire=fire.filter(f=>f.l>0);for(const f of fire){f.x+=f.vx;f.y+=f.vy;f.vy+=.04;f.l-=.012;x.globalAlpha=Math.max(f.l,0);x.fillStyle='#9fdcff';x.fillRect(f.x,f.y,3,3)}x.globalAlpha=1;requestAnimationFrame(draw)})();
+</script></body></html>
